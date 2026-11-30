@@ -1,8 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { Modal, Button } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import CloseIcon from "@material-ui/icons/Close";
 import ReactGA from "react-ga4";
+
+import { DataContext } from "../contexts/DataContext";
 
 import Guidance from "./Guidance/Guidance";
 import RecentUpdates from "./recent-updates/recent-updates.component";
@@ -53,6 +55,8 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 export default function CustomModal() {
+  const { dataSource } = useContext(DataContext);
+
   const [modalStyle] = useState(getModalStyle);
   const [open, setOpen] = useState(false);
   const [content, setContent] = useState(<div></div>);
@@ -70,10 +74,10 @@ export default function CustomModal() {
       label: contentType
     });
     setOpen(true);
-    if (contentType === "cf") {
-      setContent(cfBody);
-    } else if (contentType === "rd") {
-      setContent(rdBody);
+    if (contentType === "guide") {
+      setContent(dataSource === "cmip5" ? guideCMIP5Body : guideNotAvailable);
+    } else if (contentType === "docs") {
+      setContent(docsBody);
     }
   };
 
@@ -84,7 +88,7 @@ export default function CustomModal() {
     a.click();
   };
 
-  const rdBody = (
+  const docsBody = (
     <div style={modalStyle} className={classes.paper}>
       <div className="close-modal"><CloseIcon onClick={handleClose} /></div>
 
@@ -195,17 +199,37 @@ export default function CustomModal() {
     </div>
   );
 
-  const cfBody = (
+  const guideCMIP5Body = (
     <div style={modalStyle} className={classes.tgPaper}>
       <div className="close-modal"><CloseIcon onClick={handleClose} /></div>
       <Guidance handleClose={handleClose} />   
     </div>
   );
 
+  const guideNotAvailable = (
+    <div style={modalStyle} className={classes.tgPaper}>
+      <div className="close-modal">
+        <CloseIcon onClick={handleClose} />
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", height: "100%", width: "100%", justifyContent: "center", alignItems: "center" }}>
+        <h2>Coming Soon...</h2>
+        <div>
+          <p>
+            The 2026 Analysis Guide is not available yet. Please reach out to{" "}
+            <a href="mailto:midatlantic_idf@rand.org?subject=Question About the 2026 Analysis Guide">
+              our team
+            </a>{" "}
+            with any questions.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <div id="link-container">
-      <div className="link" onClick={() => handleOpen("cf")}>Step-By-Step Interactive Guide</div>
-      <div className="link" onClick={() => handleOpen("rd")}>Resources and Documentation</div>
+      <div className="link" onClick={() => handleOpen("guide")}>Step-By-Step Interactive Guide</div>
+      <div className="link" onClick={() => handleOpen("docs")}>Resources and Documentation</div>
       <Modal
         open={open}
         onClose={handleClose}
