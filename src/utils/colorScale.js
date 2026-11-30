@@ -3,10 +3,10 @@
 // yellow -> brown, above 1.0 shifts green -> blue -> purple.
 // Values outside DOMAIN are clamped to the end colors.
 
-// export const DOMAIN = [0.9, 1.6];
-// const LEGEND_TICKS = [0.9, 1.0, 1.2, 1.4, 1.6];
-export const DOMAIN = [0.9, 2.0];
-const LEGEND_TICKS = [0.9, 1.0, 1.1, 1.4, 1.7, 2.0];
+export const DOMAIN = [0.9, 1.6];
+const LEGEND_TICKS = [0.9, 1.0, 1.2, 1.4, 1.6];
+// export const DOMAIN = [0.9, 2.0];
+// const LEGEND_TICKS = [0.9, 1.0, 1.1, 1.4, 1.7, 2.0];
 
 const NEUTRAL = 1.0;
 const NEUTRAL_COLOR = "#ffffff";
