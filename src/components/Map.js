@@ -22,44 +22,15 @@ import { ChartContext } from "../contexts/ChartContext";
 import { CurrentContext } from "../contexts/CurrentContext";
 import { DataContext } from "../contexts/DataContext";
 import Legend from "./Legend";
-
-const getColorValue = (proportion, range, base) => {
-  return base + proportion * range;
-};
+import { getColor } from "../utils/colorScale";
 
 const calculateColors = (data, emission, tp, rp) => {
-  const minMax = 1.30;
-
   // Calculate new colors vvv
   let newColorExpression = ["match", ["get", "GEOID"]];
 
   if (Object.keys(data).length !== 0) {
     Object.entries(data[emission][tp][rp]).forEach(([id, { median }]) => {
-      let color;
-
-      if(median > 1) {
-        let value = median - 1;
-        let upperRange = minMax - 1;
-        let proportion = value / upperRange;
-
-        if (proportion < 0.05) {
-          proportion = value / (upperRange * 0.05);
-          color = `rgba(${getColorValue(proportion, -190, 255)}, ${getColorValue(proportion, -30, 255)}, ${getColorValue(proportion, -225, 255)}, 1)`;
-        } else if (proportion < 0.34) {
-          proportion = (value - upperRange * 0.05) / (upperRange * 0.34 - upperRange * 0.05);
-          color = `rgba(${getColorValue(proportion, -30, 65)}, ${getColorValue(proportion, -120, 225)}, 30, 1)`;
-        } else {
-          proportion = (value - upperRange * 0.34) / (upperRange - upperRange * 0.34);
-          color = `rgba(35, ${getColorValue(proportion, -65, 105)}, ${getColorValue(proportion, 195, 30)}, 1)`;
-        }
-      } else if (median < 1) {
-        let proportion = (1 - median) / (1 - minMax);
-        color = `rgba(255, ${getColorValue(proportion, -50, 255)}, ${getColorValue(proportion, -155, 255)}, 1)`;
-      } else {
-        color = "rgba(255,255,255,1)";
-      }
-      
-      newColorExpression.push(id, color);
+      newColorExpression.push(id, getColor(median));
     });
 
     

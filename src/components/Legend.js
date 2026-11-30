@@ -2,19 +2,17 @@ import React, { useState } from "react";
 import HelpOutlineIcon from "@material-ui/icons/HelpOutline";
 
 import "../styles/Legend.scss";
+import { getLegendGradient, getLegendPosition, getLegendTicks } from "../utils/colorScale";
 
 export default function Legend() {
   const [isShown, setIsShown] = useState(false);
 
-  const min = 0.70;
-  const max = 1.30;
-  
   return (
     <div className="legend-controls-container">
       <div id="legend-wrapper">
         <div id="legend">
           <div id="legend-color" style={{
-            backgroundImage: "linear-gradient(90deg, rgba(255,205,100,1) 0%, rgba(255,255,255,1) 50%, rgba(65,225,30,1) 52%, rgba(35,105,30,1) 67%, rgba(35,40,225,1) 100%)"
+            backgroundImage: getLegendGradient()
           }}>
           </div>
         </div>
@@ -29,9 +27,15 @@ export default function Legend() {
               {isShown && <div id="cf-definition-popper">The Change Factor is the ratio between future and historic IDF curve values and represents the change we anticipate in the magnitude of precipitation events. A change factor of 1.0 indicates no change between historic and future conditions.</div>}
             </div>
           </div>
-          <div className="legend-text">{min}</div>
-          <div className="legend-text">1.0</div>
-          <div className="legend-text">{max}</div>
+          {getLegendTicks().map((tick) => (
+            <div
+              key={tick}
+              className="legend-text"
+              style={{ left: `${getLegendPosition(tick)}%` }}
+            >
+              {tick.toFixed(1)}
+            </div>
+          ))}
         </div>
       </div>
       
